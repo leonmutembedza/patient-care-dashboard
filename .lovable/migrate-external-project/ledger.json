@@ -1,0 +1,54 @@
+{
+  "source": "src.zip",
+  "capabilities": [
+    {
+      "capability": "Clinical monitoring interface",
+      "source": "React patient roster, department navigation, detail panel, replay controls, filters, alert actions and exports",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Recreate in the TanStack Start application with the supplied interaction model and sample telemetry."
+    },
+    {
+      "capability": "Biosignal visualization and DSP",
+      "source": "ECG, PPG, ABP and respiration canvas with synthetic signal generation, peak detection and quality checks",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Preserve the browser-compatible DSP and waveform review experience."
+    },
+    {
+      "capability": "Tauri desktop backend and live ward state",
+      "source": "Tauri invoke/listen calls in App.tsx; Rust commands and desktop shell are not included in src.zip",
+      "outcome": "blocked",
+      "status": "pending",
+      "next_action": "Provide the Tauri Rust source and command payloads to reconnect live desktop data."
+    },
+    {
+      "capability": "Local authentication, authorization and administration",
+      "source": "Login, session, permissions, audit trail and AdminPanel.tsx",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Backend implementation and identity exports are absent; the redesign uses a clearly labelled preview session."
+    },
+    {
+      "capability": "Application records",
+      "source": "No database, schema or record export included",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request CSV or JSON table exports when existing records need to be moved."
+    },
+    {
+      "capability": "Uploaded files, external providers, public endpoints, callbacks, webhooks and schedules",
+      "source": "None detected in the supplied archive",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "Verification",
+      "source": "Uploaded source inspection",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Verify the web preview, core interactions, tests and runtime console."
+    }
+  ]
+}
