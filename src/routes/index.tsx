@@ -23,6 +23,7 @@ import {
   Wifi,
 } from "lucide-react";
 import { DepartmentSidebar } from "@/components/monitoring/DepartmentSidebar";
+import { ThemeToggle } from "@/components/monitoring/ThemeToggle";
 import { PatientRoster } from "@/components/monitoring/PatientRoster";
 import { PatientDetail } from "@/components/monitoring/PatientDetail";
 import { AppDialogs, type DialogType } from "@/components/monitoring/AppDialogs";
@@ -169,6 +170,7 @@ function MonitoringPage() {
           <Button variant="plain" size="plain" type="button" onClick={() => setDialog("search")} className="flex items-center rounded-lg border border-input bg-background px-3 py-2 text-left text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground sm:w-64">
             <Search className="h-4 w-4 shrink-0" /><span className="ml-2 hidden flex-1 text-xs sm:block">Find patient or bed…</span><kbd className="ml-3 hidden rounded border border-border bg-surface-subtle px-1.5 py-0.5 text-xs sm:block">⌘ K</kbd>
           </Button>
+          <ThemeToggle />
           <Button variant="plain" size="plain" type="button" onClick={() => setDialog("audit")} className="hidden rounded-lg p-2.5 text-muted-foreground hover:bg-accent hover:text-foreground md:block" title="Alert acknowledgement log" aria-label="Open alert acknowledgement log"><FileClock className="h-[18px] w-[18px]" /></Button>
           <Button variant="plain" size="plain" type="button" onClick={() => setDialog("alerts")} className="relative rounded-lg p-2.5 text-muted-foreground hover:bg-accent hover:text-foreground" title="Active clinical alerts" aria-label={`${unacknowledgedCount} unacknowledged alerts`}><Bell className="h-[18px] w-[18px]" />{unacknowledgedCount > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-critical px-1 text-xs font-bold text-critical-foreground ring-2 ring-card">{unacknowledgedCount}</span>}</Button>
           <span className="mx-1 hidden h-6 w-px bg-border sm:block" />

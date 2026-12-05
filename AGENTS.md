@@ -33,3 +33,4 @@ use the editor.
 - Keep the patient monitoring experience in TanStack Start with browser-safe clinical state and DSP modules; the uploaded Tauri backend is unavailable, so all preview telemetry must remain explicitly simulated.
 - Keep the full roster visible on entry; patient details use a drawer below wide-desktop widths so observation columns remain readable.
 - Use the shared Button component for monitoring controls; its plain variant preserves specialized clinical layouts without introducing competing button styles.
+- Theme appearance uses semantic CSS tokens and a root dark class; restore the browser-local preference after mounting to keep SSR hydration consistent.
