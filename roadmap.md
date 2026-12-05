@@ -1,6 +1,6 @@
-# Patient monitoring UI elevation
+# Clinical workspace polish
 
-- [ ] Recreate the clinical monitoring workflow with a refined clinician-first design system.
-- [ ] Preserve roster triage, patient details, alert acknowledgement, replay, search, exports and biosignals.
-- [ ] Add focused interaction tests and verify the primary workflow in the browser.
-- [ ] Record any unavailable desktop backend or existing-data migration as pending.
+- [x] Replace decorative cards and cramped typography with a restrained clinical layout.
+- [x] Keep all observations visible and refine the patient drawer and shared controls.
+- [x] Verify patient review, filters, acknowledgement, replay, and exports on desktop and mobile.
+- [ ] Desktop telemetry connection remains unavailable; preview data stays explicitly simulated.

@@ -57,7 +57,7 @@ export function BiosignalPanel({ patient, simulationMinute }: BiosignalPanelProp
           <Waves className="h-4 w-4 text-primary" />
           <h3 className="text-xs font-semibold">Time-aligned biosignals</h3>
         </div>
-        <span className="rounded-full border border-warning/20 bg-warning-soft px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-warning">Synthetic replay</span>
+        <span className="rounded-full border border-warning/20 bg-warning-soft px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-warning">Synthetic replay</span>
       </div>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -67,15 +67,15 @@ export function BiosignalPanel({ patient, simulationMinute }: BiosignalPanelProp
           { label: "Mean RR interval", value: rrMean ?? "—", unit: "ms" },
           { label: "Pulse transit", value: ptt.meanPttMs ?? "—", unit: "ms" },
         ].map((metric) => (
-          <div key={metric.label} className="rounded-lg border border-border bg-surface-subtle p-2.5">
-            <p className="text-[9px] font-medium uppercase tracking-wide text-muted-foreground">{metric.label}</p>
-            <p className="mt-1.5 text-lg font-semibold tabular-nums">{metric.value}<span className="ml-1 text-[9px] font-normal text-muted-foreground">{metric.unit}</span></p>
+          <div key={metric.label} className="border-b border-border py-3">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{metric.label}</p>
+            <p className="mt-1.5 text-lg font-semibold tabular-nums">{metric.value}<span className="ml-1 text-[11px] font-normal text-muted-foreground">{metric.unit}</span></p>
           </div>
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-signal-border bg-signal">
-        <div className="flex items-center justify-between border-b border-signal-border px-3 py-2 text-[10px] text-signal-muted">
+      <div className="overflow-hidden rounded-lg border border-signal-border bg-signal">
+        <div className="flex items-center justify-between border-b border-signal-border px-3 py-2 text-xs text-signal-muted">
           <span className="flex items-center gap-1.5"><Activity className="h-3.5 w-3.5 text-signal-ecg" /> 10 second window</span>
           <span>250 Hz · 25 mm/s</span>
         </div>
@@ -85,7 +85,7 @@ export function BiosignalPanel({ patient, simulationMinute }: BiosignalPanelProp
           {traces.map((trace, row) => (
             <g key={trace.label}>
               <text x="12" y={row * 90 + 17} className="fill-signal-foreground text-[11px] font-medium">{trace.label}</text>
-              <text x="988" y={row * 90 + 17} textAnchor="end" className="fill-signal-muted text-[9px]">{trace.unit}</text>
+              <text x="988" y={row * 90 + 17} textAnchor="end" className="fill-signal-muted text-[11px]">{trace.unit}</text>
               <path d={tracePath(trace.data, row, trace.min, trace.max)} fill="none" className={trace.className} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             </g>
           ))}
@@ -93,24 +93,24 @@ export function BiosignalPanel({ patient, simulationMinute }: BiosignalPanelProp
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border border-border bg-card p-3">
+        <div className="border-t border-border pt-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Signal quality</span>
-            <span className={`flex items-center gap-1 text-[10px] font-semibold ${quality.level === "GOOD" ? "text-success" : quality.level === "ACCEPTABLE" ? "text-warning" : "text-critical"}`}>
+            <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Signal quality</span>
+            <span className={`flex items-center gap-1 text-xs font-semibold ${quality.level === "GOOD" ? "text-success" : quality.level === "ACCEPTABLE" ? "text-warning" : "text-critical"}`}>
               {quality.level === "GOOD" ? <ShieldCheck className="h-3.5 w-3.5" /> : <ShieldAlert className="h-3.5 w-3.5" />}{quality.level} · {(quality.sqiScore * 100).toFixed(0)}%
             </span>
           </div>
           {quality.failedChecks.length ? (
-            <ul className="mt-2 space-y-1 text-[10px] leading-4 text-critical">{quality.failedChecks.slice(0, 3).map((check) => <li key={check}>• {check}</li>)}</ul>
+            <ul className="mt-2 space-y-1 text-xs leading-4 text-critical">{quality.failedChecks.slice(0, 3).map((check) => <li key={check}>• {check}</li>)}</ul>
           ) : (
-            <p className="mt-2 flex items-start gap-1.5 text-[10px] leading-4 text-muted-foreground"><CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-success" />All quality checks passed in this window.</p>
+            <p className="mt-2 flex items-start gap-1.5 text-xs leading-4 text-muted-foreground"><CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-success" />All quality checks passed in this window.</p>
           )}
         </div>
-        <div className="rounded-xl border border-border bg-card p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Rhythm screening</p>
+        <div className="border-t border-border pt-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Rhythm screening</p>
           <p className="mt-2 text-xs font-medium">{rhythm.explanation}</p>
-          <p className="mt-1 text-[10px] leading-4 text-muted-foreground">{rhythm.status === "ASSESSABLE" ? `${rhythm.rateCategory.toLowerCase()} rate · ${rhythm.rrVariabilityPercent}% RR variability` : "Requires good signal quality and at least three valid RR intervals."}</p>
-          <p className="mt-2 text-[9px] text-muted-foreground">Screening indicator, not a diagnosis.</p>
+          <p className="mt-1 text-xs leading-4 text-muted-foreground">{rhythm.status === "ASSESSABLE" ? `${rhythm.rateCategory.toLowerCase()} rate · ${rhythm.rrVariabilityPercent}% RR variability` : "Requires good signal quality and at least three valid RR intervals."}</p>
+          <p className="mt-2 text-[11px] text-muted-foreground">Screening indicator, not a diagnosis.</p>
         </div>
       </div>
     </div>

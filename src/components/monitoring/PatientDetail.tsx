@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import {
   AlertOctagon,
@@ -83,34 +84,34 @@ export function PatientDetail({ patient, simulationMinute, auditTrail, onClose, 
   ];
 
   return (
-    <aside className={`${expanded ? "fixed inset-4 z-50 shadow-2xl" : "max-lg:fixed max-lg:inset-2 max-lg:z-40 lg:w-[390px] lg:shrink-0"} flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-card`} aria-label={`Patient details for ${patient.name}`}>
+    <aside className={`${expanded ? "fixed inset-4 z-50 shadow-2xl" : "max-2xl:fixed max-2xl:inset-y-0 max-2xl:right-0 max-2xl:z-40 w-full sm:w-[460px] 2xl:w-[440px] shrink-0 max-2xl:shadow-2xl"} flex min-h-0 flex-col overflow-hidden border-l border-border bg-card`} aria-label={`Patient details for ${patient.name}`}>
       <header className="shrink-0 border-b border-border px-4 py-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">{patient.bed}</span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="truncate text-sm font-semibold tracking-tight">{patient.name}</h2>
-                <span className="text-[11px] text-muted-foreground">{patient.age}{patient.gender}</span>
+                <h2 className="truncate text-base font-semibold tracking-normal">{patient.name}</h2>
+                <span className="text-xs text-muted-foreground">{patient.age}{patient.gender}</span>
               </div>
-              <p className="mt-1 truncate text-[11px] text-muted-foreground">{patient.id} · {patient.admission_diagnosis}</p>
+              <p className="mt-1 truncate text-xs text-muted-foreground">{patient.id} · {patient.admission_diagnosis}</p>
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-0.5">
-            <button type="button" onClick={onExport} className="rounded-lg p-2 text-muted-foreground hover:bg-accent hover:text-foreground" title="Export patient summary" aria-label="Export patient summary"><Download className="h-4 w-4" /></button>
-            <button type="button" onClick={() => setExpanded((value) => !value)} className="rounded-lg p-2 text-muted-foreground hover:bg-accent hover:text-foreground" title={expanded ? "Restore patient panel" : "Expand patient panel"} aria-label={expanded ? "Restore patient panel" : "Expand patient panel"}>{expanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}</button>
-            <button type="button" onClick={onClose} className="rounded-lg p-2 text-muted-foreground hover:bg-accent hover:text-foreground" title="Close patient details" aria-label="Close patient details"><X className="h-4 w-4" /></button>
+            <Button variant="plain" size="plain" type="button" onClick={onExport} className="rounded-lg p-2 text-muted-foreground hover:bg-accent hover:text-foreground" title="Export patient summary" aria-label="Export patient summary"><Download className="h-4 w-4" /></Button>
+            <Button variant="plain" size="plain" type="button" onClick={() => setExpanded((value) => !value)} className="rounded-lg p-2 text-muted-foreground hover:bg-accent hover:text-foreground" title={expanded ? "Restore patient panel" : "Expand patient panel"} aria-label={expanded ? "Restore patient panel" : "Expand patient panel"}>{expanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}</Button>
+            <Button variant="plain" size="plain" type="button" onClick={onClose} className="rounded-lg p-2 text-muted-foreground hover:bg-accent hover:text-foreground" title="Close patient details" aria-label="Close patient details"><X className="h-4 w-4" /></Button>
           </div>
         </div>
         <div className="mt-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className={`flex h-11 w-11 items-center justify-center rounded-xl border text-xl font-bold tabular-nums ${riskClass}`}>{score}</span>
+            <span className={`flex h-11 w-11 items-center justify-center rounded-lg border text-xl font-bold tabular-nums ${riskClass}`}>{score}</span>
             <div>
               <p className="text-xs font-semibold">{getRiskLabel(score)}</p>
-              <p className={`mt-0.5 text-[10px] font-medium ${delta > 0 ? "text-critical" : delta < 0 ? "text-success" : "text-muted-foreground"}`}>{delta > 0 ? `↑ +${delta}` : delta < 0 ? `↓ ${delta}` : "→ No change"} in 30 min</p>
+              <p className={`mt-0.5 text-xs font-medium ${delta > 0 ? "text-critical" : delta < 0 ? "text-success" : "text-muted-foreground"}`}>{delta > 0 ? `↑ +${delta}` : delta < 0 ? `↓ ${delta}` : "→ No change"} in 30 min</p>
             </div>
           </div>
-          <span className={`flex items-center gap-1.5 text-[10px] font-medium ${snapshot.confidence === "UNRELIABLE" ? "text-warning" : "text-muted-foreground"}`}>
+          <span className={`flex items-center gap-1.5 text-xs font-medium ${snapshot.confidence === "UNRELIABLE" ? "text-warning" : "text-muted-foreground"}`}>
             {snapshot.confidence === "UNRELIABLE" ? <ShieldAlert className="h-3.5 w-3.5" /> : <ShieldCheck className="h-3.5 w-3.5 text-success" />}
             {snapshot.confidence === "UNRELIABLE" ? "Signal issue" : `Updated ${snapshot.staleness_minutes}m ago`}
           </span>
@@ -118,25 +119,25 @@ export function PatientDetail({ patient, simulationMinute, auditTrail, onClose, 
       </header>
 
       {patient.active_alerts.length > 0 && (
-        <div className="shrink-0 space-y-2 border-b border-border bg-surface-subtle p-3">
+        <div className="shrink-0 space-y-2 border-b border-border bg-card p-4">
           {patient.active_alerts.map((alert) => {
             const audit = auditTrail[alert.id];
             return (
-              <div key={alert.id} className={`rounded-lg border p-3 ${alert.severity === "CRITICAL" ? "border-critical/20 bg-critical-soft" : "border-warning/20 bg-warning-soft"}`}>
+              <div key={alert.id} className={`border-l-2 px-3 py-3 ${alert.severity === "CRITICAL" ? "border-critical/20 bg-critical-soft" : "border-warning/20 bg-warning-soft"}`}>
                 <div className="flex items-start gap-2.5">
                   {alert.severity === "CRITICAL" ? <AlertOctagon className="mt-0.5 h-4 w-4 shrink-0 text-critical" /> : <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />}
                   <div className="min-w-0 flex-1">
-                    <p className={`text-[11px] font-semibold ${alert.severity === "CRITICAL" ? "text-critical" : "text-warning"}`}>{alert.title}</p>
-                    <p className="mt-1 text-[10px] leading-4 text-foreground/70">{alert.explanation}</p>
+                    <p className={`text-xs font-semibold ${alert.severity === "CRITICAL" ? "text-critical" : "text-warning"}`}>{alert.title}</p>
+                    <p className="mt-1 text-xs leading-4 text-muted-foreground">{alert.explanation}</p>
                   </div>
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-2 pl-[26px]">
                   {alert.acknowledged ? (
-                    <span className="flex items-center gap-1 text-[10px] font-medium text-success"><Check className="h-3 w-3" />Acknowledged{audit ? ` · ${audit.time}` : ""}</span>
+                    <span className="flex items-center gap-1 text-xs font-medium text-success"><Check className="h-3 w-3" />Acknowledged{audit ? ` · ${audit.time}` : ""}</span>
                   ) : (
-                    <button type="button" onClick={() => onAcknowledge(alert.id)} className="rounded-lg bg-card px-2.5 py-1.5 text-[10px] font-semibold text-foreground shadow-xs ring-1 ring-border transition-colors hover:bg-accent">Acknowledge</button>
+                    <Button variant="plain" size="plain" type="button" onClick={() => onAcknowledge(alert.id)} className="rounded-lg bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground shadow-xs ring-1 ring-border transition-colors hover:bg-accent">Acknowledge</Button>
                   )}
-                  <select value="" onChange={(event) => { const minutes = Number(event.target.value); if (minutes) onSnooze(alert.id, minutes); }} className="rounded-lg border border-border bg-card px-2 py-1.5 text-[10px] text-muted-foreground outline-none" aria-label={`Snooze ${alert.title}`}>
+                  <select value="" onChange={(event) => { const minutes = Number(event.target.value); if (minutes) onSnooze(alert.id, minutes); }} className="rounded-lg border border-border bg-card px-2 py-1.5 text-xs text-muted-foreground outline-none" aria-label={`Snooze ${alert.title}`}>
                     <option value="" disabled>Snooze</option>
                     <option value="15">15 minutes</option>
                     <option value="30">30 minutes</option>
@@ -157,7 +158,7 @@ export function PatientDetail({ patient, simulationMinute, auditTrail, onClose, 
             ["labs", "Labs & meds"],
             ["signals", "Signals"],
           ] as Array<[DetailTab, string]>).map(([id, label]) => (
-            <button key={id} type="button" role="tab" aria-selected={activeTab === id} onClick={() => setActiveTab(id)} className={`border-b-2 px-3 py-3 text-[11px] font-medium transition-colors ${activeTab === id ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"}`}>{label}</button>
+            <Button variant="plain" size="plain" key={id} type="button" role="tab" aria-selected={activeTab === id} onClick={() => setActiveTab(id)} className={`rounded-none border-b-2 px-3 py-3 text-xs font-medium transition-colors ${activeTab === id ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"}`}>{label}</Button>
           ))}
         </div>
       </div>
@@ -168,26 +169,26 @@ export function PatientDetail({ patient, simulationMinute, auditTrail, onClose, 
             <div className="space-y-4">
               <section>
                 <div className="mb-2.5 flex items-center justify-between">
-                  <h3 className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Current observations</h3>
-                  <span className="flex items-center gap-1 text-[10px] text-muted-foreground"><Clock3 className="h-3 w-3" />{formatSimulationTime(snapshot.time_offset_min)}</span>
+                  <h3 className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">Current observations</h3>
+                  <span className="flex items-center gap-1 text-xs text-muted-foreground"><Clock3 className="h-3 w-3" />{formatSimulationTime(snapshot.time_offset_min)}</span>
                 </div>
                 <div className={`grid gap-2 ${expanded ? "grid-cols-3 md:grid-cols-6" : "grid-cols-3"}`}>
                   {vitalCards.map((vital) => (
-                    <div key={vital.label} className="rounded-lg border border-border bg-surface-subtle p-2.5">
-                      <p className="truncate text-[9px] font-medium text-muted-foreground">{vital.label}</p>
-                      <p className={`mt-1.5 text-lg font-semibold tabular-nums ${vital.alert ? "text-critical" : "text-foreground"}`}>{vital.value}<span className="ml-1 text-[9px] font-normal text-muted-foreground">{vital.unit}</span></p>
+                    <div key={vital.label} className="border-b border-border py-3">
+                      <p className="truncate text-xs font-medium text-muted-foreground">{vital.label}</p>
+                      <p className={`mt-2 text-xl font-semibold tabular-nums ${vital.alert ? "text-critical" : "text-foreground"}`}>{vital.value}<span className="ml-1 text-[11px] font-normal text-muted-foreground">{vital.unit}</span></p>
                     </div>
                   ))}
                 </div>
               </section>
 
-              <section className="rounded-xl border border-border bg-card p-3">
+              <section className="border-t border-border pt-4">
                 <div className="mb-1 flex items-center justify-between">
                   <div>
                     <h3 className="text-xs font-semibold">Acuity trajectory</h3>
-                    <p className="mt-0.5 text-[10px] text-muted-foreground">NEWS2 across the last 8 hours</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">NEWS2 across the last 8 hours</p>
                   </div>
-                  <span className="rounded-md bg-critical-soft px-2 py-1 text-[9px] font-medium text-critical">High risk ≥ 7</span>
+                  <span className="rounded-md bg-critical-soft px-2 py-1 text-xs font-medium text-critical">High risk ≥ 7</span>
                 </div>
                 <div className="h-40 w-full">
                   <ResponsiveContainer width="100%" height="100%">
@@ -197,17 +198,17 @@ export function PatientDetail({ patient, simulationMinute, auditTrail, onClose, 
                       <YAxis domain={[0, 16]} tick={{ fill: "var(--muted-foreground)", fontSize: 9 }} axisLine={false} tickLine={false} />
                       <Tooltip contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: "var(--radius)", color: "var(--popover-foreground)", fontSize: 11 }} />
                       <ReferenceLine y={7} stroke="var(--critical)" strokeDasharray="4 4" />
-                      <Line type="monotone" dataKey="score" name="NEWS2" stroke="var(--primary)" strokeWidth={2.5} dot={{ fill: "var(--card)", stroke: "var(--primary)", strokeWidth: 2, r: 3 }} activeDot={{ r: 4 }} />
+                      <Line type="monotone" dataKey="score" name="NEWS2" isAnimationActive={false} stroke="var(--primary)" strokeWidth={2.5} dot={{ fill: "var(--card)", stroke: "var(--primary)", strokeWidth: 2, r: 3 }} activeDot={{ r: 4 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
               </section>
 
               <div className={`grid gap-4 ${expanded ? "md:grid-cols-2" : ""}`}>
-                <section className="rounded-xl border border-border bg-card p-3">
+                <section className="border-t border-border pt-4">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs font-semibold">Why the score changed</h3>
-                    <span className="text-[10px] text-muted-foreground">SOFA est. {snapshot.sofa_est}</span>
+                    <span className="text-xs text-muted-foreground">SOFA est. {snapshot.sofa_est}</span>
                   </div>
                   <div className="mt-3 space-y-2.5">
                     {snapshot.contributing_factors.length ? snapshot.contributing_factors.map((factor) => (
@@ -215,21 +216,21 @@ export function PatientDetail({ patient, simulationMinute, auditTrail, onClose, 
                         <span className={`mt-0.5 h-2 w-2 shrink-0 rounded-full ${factor.impact === "HIGH" ? "bg-critical" : factor.impact === "MODERATE" ? "bg-warning" : "bg-info"}`} />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <p className="text-[11px] font-medium">{factor.parameter}</p>
-                            {factor.points > 0 && <span className="text-[10px] font-semibold tabular-nums text-muted-foreground">+{factor.points}</span>}
+                            <p className="text-xs font-medium">{factor.parameter}</p>
+                            {factor.points > 0 && <span className="text-xs font-semibold tabular-nums text-muted-foreground">+{factor.points}</span>}
                           </div>
-                          <p className="mt-0.5 text-[10px] leading-4 text-muted-foreground">{factor.description}</p>
+                          <p className="mt-0.5 text-xs leading-4 text-muted-foreground">{factor.description}</p>
                         </div>
                       </div>
-                    )) : <p className="text-[11px] leading-5 text-muted-foreground">All observed parameters are within expected physiological ranges.</p>}
+                    )) : <p className="text-xs leading-5 text-muted-foreground">All observed parameters are within expected physiological ranges.</p>}
                   </div>
                 </section>
 
-                <section className="rounded-xl border border-primary/15 bg-accent p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-primary">Suggested response</p>
+                <section className="border-l-2 border-primary bg-surface-subtle p-4">
+                  <p className="text-xs font-semibold uppercase tracking-normal text-primary">Suggested response</p>
                   <p className="mt-2 text-xs font-semibold">{score >= 7 ? "Urgent clinical review" : score >= 5 ? "Prompt ward review" : "Continue routine care"}</p>
-                  <p className="mt-1 text-[10px] leading-4 text-muted-foreground">{score >= 7 ? "Notify the responsible clinical team and maintain continuous bedside observation." : score >= 5 ? "Review the patient and increase observation frequency to at least hourly." : "Monitor according to the unit's standard observation schedule."}</p>
-                  <button type="button" className="mt-3 flex items-center gap-1 text-[10px] font-semibold text-primary" onClick={() => setActiveTab("scores")}>Review score breakdown <ChevronDown className="h-3 w-3 -rotate-90" /></button>
+                  <p className="mt-1 text-xs leading-4 text-muted-foreground">{score >= 7 ? "Notify the responsible clinical team and maintain continuous bedside observation." : score >= 5 ? "Review the patient and increase observation frequency to at least hourly." : "Monitor according to the unit's standard observation schedule."}</p>
+                  <Button variant="plain" size="plain" type="button" className="mt-3 flex items-center gap-1 text-xs font-semibold text-primary" onClick={() => setActiveTab("scores")}>Review score breakdown <ChevronDown className="h-3 w-3 -rotate-90" /></Button>
                 </section>
               </div>
             </div>
@@ -239,16 +240,16 @@ export function PatientDetail({ patient, simulationMinute, auditTrail, onClose, 
             <div className="space-y-4">
               <div>
                 <h3 className="text-xs font-semibold">NEWS2 component breakdown</h3>
-                <p className="mt-1 text-[10px] leading-4 text-muted-foreground">Transparent sub-scores using the Royal College of Physicians NEWS2 standard.</p>
+                <p className="mt-1 text-xs leading-4 text-muted-foreground">Transparent sub-scores using the Royal College of Physicians NEWS2 standard.</p>
               </div>
-              <div className="overflow-hidden rounded-xl border border-border">
-                <table className="w-full text-left text-[11px]">
-                  <thead className="bg-surface-subtle text-[9px] uppercase tracking-wide text-muted-foreground"><tr><th className="px-3 py-2.5 font-medium">Parameter</th><th className="px-3 py-2.5 text-right font-medium">Observation</th><th className="px-3 py-2.5 text-right font-medium">Points</th></tr></thead>
+              <div className="overflow-hidden rounded-lg border border-border">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-surface-subtle text-xs uppercase tracking-normal text-muted-foreground"><tr><th className="px-3 py-2.5 font-medium">Parameter</th><th className="px-3 py-2.5 text-right font-medium">Observation</th><th className="px-3 py-2.5 text-right font-medium">Points</th></tr></thead>
                   <tbody>{scoreRows.map((row) => <tr key={row.label} className="border-t border-border"><td className="px-3 py-3 text-muted-foreground">{row.label}</td><td className="px-3 py-3 text-right font-medium tabular-nums">{row.value}</td><td className={`px-3 py-3 text-right font-semibold tabular-nums ${row.points >= 3 ? "text-critical" : row.points > 0 ? "text-warning" : "text-muted-foreground"}`}>+{row.points}</td></tr>)}</tbody>
                   <tfoot><tr className="border-t border-border bg-surface-subtle font-semibold"><td className="px-3 py-3">Total NEWS2</td><td className="px-3 py-3 text-right text-muted-foreground">{getRiskLabel(score)}</td><td className={`px-3 py-3 text-right text-sm ${risk === "high" ? "text-critical" : risk === "watch" ? "text-warning" : "text-primary"}`}>{score}</td></tr></tfoot>
                 </table>
               </div>
-              <p className="rounded-lg bg-muted p-3 text-[10px] leading-4 text-muted-foreground">NEWS2 supports clinical assessment; it does not replace professional judgment. Follow local escalation policy.</p>
+              <p className="rounded-lg bg-muted p-3 text-xs leading-4 text-muted-foreground">NEWS2 supports clinical assessment; it does not replace professional judgment. Follow local escalation policy.</p>
             </div>
           )}
 
@@ -262,12 +263,12 @@ export function PatientDetail({ patient, simulationMinute, auditTrail, onClose, 
                     { label: "Creatinine", value: snapshot.labs.creatinine?.toFixed(1), unit: "mg/dL", ref: "0.6–1.2", alert: (snapshot.labs.creatinine ?? 0) >= 2 },
                     { label: "WBC", value: snapshot.labs.wbc?.toFixed(1), unit: "K/µL", ref: "4.0–11.0", alert: (snapshot.labs.wbc ?? 0) > 11 },
                     { label: "Platelets", value: snapshot.labs.platelets?.toFixed(0), unit: "K/µL", ref: "150–450", alert: (snapshot.labs.platelets ?? 200) <= 100 },
-                  ].map((lab) => <div key={lab.label} className="rounded-lg border border-border bg-surface-subtle p-3"><p className="text-[10px] text-muted-foreground">{lab.label}</p><p className={`mt-1.5 text-lg font-semibold tabular-nums ${lab.alert ? "text-critical" : ""}`}>{lab.value ?? "—"}<span className="ml-1 text-[9px] font-normal text-muted-foreground">{lab.unit}</span></p><p className="mt-1 text-[9px] text-muted-foreground">Reference {lab.ref}</p></div>)}
+                  ].map((lab) => <div key={lab.label} className="rounded-lg border border-border bg-card p-4"><p className="text-xs text-muted-foreground">{lab.label}</p><p className={`mt-2 text-xl font-semibold tabular-nums ${lab.alert ? "text-critical" : ""}`}>{lab.value ?? "—"}<span className="ml-1 text-[11px] font-normal text-muted-foreground">{lab.unit}</span></p><p className="mt-1 text-xs text-muted-foreground">Reference {lab.ref}</p></div>)}
                 </div>
               </section>
               <section>
                 <div className="mb-3 flex items-center gap-2"><Pill className="h-4 w-4 text-primary" /><h3 className="text-xs font-semibold">Medication timeline</h3></div>
-                {patient.medications.length ? <div className="space-y-2">{patient.medications.map((medication) => <div key={`${medication.name}-${medication.time}`} className="flex items-center justify-between gap-3 rounded-lg border border-border p-3"><div><p className="text-[11px] font-semibold">{medication.name}</p><p className="mt-1 text-[10px] text-muted-foreground">{medication.category} · {medication.route}</p></div><div className="text-right"><p className="text-[11px] font-medium">{medication.dose}</p><p className="mt-1 text-[10px] text-muted-foreground">{medication.time}</p></div></div>)}</div> : <p className="rounded-lg bg-muted p-4 text-center text-[11px] text-muted-foreground">No active infusions or recorded medication events.</p>}
+                {patient.medications.length ? <div className="space-y-2">{patient.medications.map((medication) => <div key={`${medication.name}-${medication.time}`} className="flex items-center justify-between gap-3 rounded-lg border border-border p-3"><div><p className="text-xs font-semibold">{medication.name}</p><p className="mt-1 text-xs text-muted-foreground">{medication.category} · {medication.route}</p></div><div className="text-right"><p className="text-xs font-medium">{medication.dose}</p><p className="mt-1 text-xs text-muted-foreground">{medication.time}</p></div></div>)}</div> : <p className="rounded-lg bg-muted p-4 text-center text-xs text-muted-foreground">No active infusions or recorded medication events.</p>}
               </section>
             </div>
           )}

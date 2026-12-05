@@ -62,9 +62,9 @@
 }
 
 :root {
-  --radius: 0.65rem;
-  --background: oklch(0.975 0.005 240);
-  --foreground: oklch(0.235 0.035 245);
+  --radius: 0.375rem;
+  --background: oklch(0.98 0.002 240);
+  --foreground: oklch(0.25 0.014 240);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.235 0.035 245);
   --popover: oklch(1 0 0);
@@ -74,12 +74,12 @@
   --secondary: oklch(0.955 0.008 230);
   --secondary-foreground: oklch(0.3 0.035 240);
   --muted: oklch(0.955 0.008 230);
-  --muted-foreground: oklch(0.52 0.025 245);
-  --accent: oklch(0.95 0.025 210);
+  --muted-foreground: oklch(0.48 0.014 245);
+  --accent: oklch(0.96 0.015 210);
   --accent-foreground: oklch(0.35 0.075 215);
   --destructive: oklch(0.55 0.21 25);
   --destructive-foreground: oklch(0.99 0.003 25);
-  --border: oklch(0.9 0.012 235);
+  --border: oklch(0.9 0.005 235);
   --input: oklch(0.875 0.015 235);
   --ring: oklch(0.6 0.1 210);
   --critical: oklch(0.55 0.205 27);
@@ -91,16 +91,16 @@
   --success-soft: oklch(0.95 0.03 155);
   --info: oklch(0.52 0.11 235);
   --info-soft: oklch(0.95 0.025 230);
-  --surface-subtle: oklch(0.972 0.007 230);
+  --surface-subtle: oklch(0.975 0.003 230);
   --overlay: oklch(0.18 0.025 245 / 45%);
-  --sidebar: oklch(0.24 0.04 245);
-  --sidebar-foreground: oklch(0.94 0.012 230);
-  --sidebar-primary: oklch(0.77 0.11 195);
-  --sidebar-primary-foreground: oklch(0.24 0.04 245);
-  --sidebar-accent: oklch(0.3 0.045 240);
-  --sidebar-accent-foreground: oklch(0.98 0.008 220);
-  --sidebar-muted: oklch(0.72 0.025 235);
-  --sidebar-border: oklch(0.36 0.04 240);
+  --sidebar: oklch(0.97 0.003 240);
+  --sidebar-foreground: oklch(0.3 0.014 240);
+  --sidebar-primary: oklch(0.48 0.09 210);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.93 0.02 210);
+  --sidebar-accent-foreground: oklch(0.32 0.06 210);
+  --sidebar-muted: oklch(0.5 0.014 240);
+  --sidebar-border: oklch(0.89 0.005 240);
   --signal: oklch(0.2 0.035 240);
   --signal-foreground: oklch(0.9 0.015 220);
   --signal-muted: oklch(0.66 0.025 230);
@@ -119,9 +119,10 @@
 
   html {
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: 16px;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    letter-spacing: 0;
   }
 
   body {
