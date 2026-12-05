@@ -59,11 +59,15 @@ export function evaluateEcgQuality(
   let flatlineDetected = false;
 
   for (let i = 0; i <= N - window1_5s; i += Math.round(0.25 * fs)) {
-    let wMin = rawEcg[i];
-    let wMax = rawEcg[i];
+    const initialSample = rawEcg[i];
+    if (initialSample === undefined) continue;
+    let wMin = initialSample;
+    let wMax = initialSample;
     for (let j = i; j < i + window1_5s; j++) {
-      if (rawEcg[j] < wMin) wMin = rawEcg[j];
-      if (rawEcg[j] > wMax) wMax = rawEcg[j];
+      const sample = rawEcg[j];
+      if (sample === undefined) continue;
+      if (sample < wMin) wMin = sample;
+      if (sample > wMax) wMax = sample;
     }
     if ((wMax - wMin) < 0.02) {
       flatlineDetected = true;
@@ -77,12 +81,12 @@ export function evaluateEcgQuality(
 
   // Mean & Variance
   let sum = 0;
-  for (let i = 0; i < N; i++) sum += rawEcg[i];
+  for (const sample of rawEcg) sum += sample;
   const mean = sum / N;
 
   let varSum = 0;
   for (let i = 0; i < N; i++) {
-    const diff = rawEcg[i] - mean;
+    const diff = (rawEcg[i] ?? 0) - mean;
     varSum += diff * diff;
   }
   const variance = varSum / N;
@@ -98,8 +102,10 @@ export function evaluateEcgQuality(
   let topClips = 0;
   let bottomClips = 0;
   for (let i = 0; i < N; i++) {
-    if (rawEcg[i] >= maxVal - 0.005) topClips++;
-    if (rawEcg[i] <= minVal + 0.005) bottomClips++;
+    const sample = rawEcg[i];
+    if (sample === undefined) continue;
+    if (sample >= maxVal - 0.005) topClips++;
+    if (sample <= minVal + 0.005) bottomClips++;
   }
   const clippingDetected = topClips > (0.10 * fs) || bottomClips > (0.10 * fs);
   if (clippingDetected) {
@@ -119,7 +125,7 @@ export function evaluateEcgQuality(
   let wanderEnergy = 0;
   for (let i = halfSec; i < N - halfSec; i += halfSec) {
     let localSum = 0;
-    for (let j = i - halfSec; j < i + halfSec; j++) localSum += rawEcg[j];
+    for (let j = i - halfSec; j < i + halfSec; j++) localSum += rawEcg[j] ?? 0;
     const localMean = localSum / (2 * halfSec);
     wanderEnergy += Math.abs(localMean - mean);
   }
@@ -135,8 +141,10 @@ export function evaluateEcgQuality(
   let e50 = 0;
   let eTotal = 0;
   for (let i = 0; i < N; i++) {
-    e50 += sig50[i] * sig50[i];
-    eTotal += (rawEcg[i] - mean) * (rawEcg[i] - mean);
+    const lineSample = sig50[i] ?? 0;
+    const centeredSample = (rawEcg[i] ?? 0) - mean;
+    e50 += lineSample * lineSample;
+    eTotal += centeredSample * centeredSample;
   }
   const powerlineRatio = eTotal > 0 ? e50 / eTotal : 0;
   if (powerlineRatio > 0.18) {
@@ -162,7 +170,7 @@ export function evaluateEcgQuality(
     const template = new Array(beatLen).fill(0);
     for (let k = 0; k < beatLen; k++) {
       let bSum = 0;
-      for (let b = 0; b < beats.length; b++) bSum += beats[b][k];
+      for (const beat of beats) bSum += beat[k] ?? 0;
       template[k] = bSum / beats.length;
     }
 
@@ -213,7 +221,7 @@ export function evaluateEcgQuality(
       baselineWanderRatio,
       powerlineInterferenceRatio: powerlineRatio,
       beatCorrelation,
-      hrDisagreementBpm,
+      ...(hrDisagreementBpm === undefined ? {} : { hrDisagreementBpm }),
     },
   };
 }
@@ -292,8 +300,8 @@ function pearsonCorrelation(x: number[], y: number[]): number {
   let sumX = 0;
   let sumY = 0;
   for (let i = 0; i < n; i++) {
-    sumX += x[i];
-    sumY += y[i];
+    sumX += x[i] ?? 0;
+    sumY += y[i] ?? 0;
   }
   const meanX = sumX / n;
   const meanY = sumY / n;
@@ -302,8 +310,8 @@ function pearsonCorrelation(x: number[], y: number[]): number {
   let denX = 0;
   let denY = 0;
   for (let i = 0; i < n; i++) {
-    const dx = x[i] - meanX;
-    const dy = y[i] - meanY;
+    const dx = (x[i] ?? 0) - meanX;
+    const dy = (y[i] ?? 0) - meanY;
     num += dx * dy;
     denX += dx * dx;
     denY += dy * dy;

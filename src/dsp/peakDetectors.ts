@@ -69,7 +69,7 @@ export class BiquadFilter {
   processArray(input: number[]): number[] {
     const out = new Array(input.length);
     for (let i = 0; i < input.length; i++) {
-      out[i] = this.process(input[i]);
+      out[i] = this.process(input[i] ?? 0);
     }
     return out;
   }
@@ -112,7 +112,7 @@ export function detectRPeaks(rawEcg: number[], fs: number): PeakDetectionResult 
   // 2. 5-point derivative
   const diff = new Array(filtered.length).fill(0);
   for (let i = 4; i < filtered.length; i++) {
-    diff[i] = (2 * filtered[i] + filtered[i - 1] - filtered[i - 3] - 2 * filtered[i - 4]) / 8;
+    diff[i] = (2 * (filtered[i] ?? 0) + (filtered[i - 1] ?? 0) - (filtered[i - 3] ?? 0) - 2 * (filtered[i - 4] ?? 0)) / 8;
   }
 
   // 3. Squaring
@@ -170,13 +170,15 @@ export function detectRPeaks(rawEcg: number[], fs: number): PeakDetectionResult 
     let maxVal = -Infinity;
     let maxIdx = peakIdx;
     for (let j = start; j <= end; j++) {
-      if (rawEcg[j] > maxVal) {
-        maxVal = rawEcg[j];
+      const sample = rawEcg[j];
+      if (sample !== undefined && sample > maxVal) {
+        maxVal = sample;
         maxIdx = j;
       }
     }
 
-    if (rawRPeakIndices.length === 0 || (maxIdx - rawRPeakIndices[rawRPeakIndices.length - 1]) > Math.round(0.20 * fs)) {
+    const previousPeak = rawRPeakIndices.at(-1);
+    if (previousPeak === undefined || (maxIdx - previousPeak) > Math.round(0.20 * fs)) {
       rawRPeakIndices.push(maxIdx);
       rawAmplitudes.push(maxVal);
       rawTimes.push(maxIdx / fs);
@@ -188,7 +190,10 @@ export function detectRPeaks(rawEcg: number[], fs: number): PeakDetectionResult 
   const instantaneousHr: number[] = [];
 
   for (let i = 1; i < rawRPeakIndices.length; i++) {
-    const rrMs = ((rawRPeakIndices[i] - rawRPeakIndices[i - 1]) / fs) * 1000;
+    const current = rawRPeakIndices[i];
+    const previous = rawRPeakIndices[i - 1];
+    if (current === undefined || previous === undefined) continue;
+    const rrMs = ((current - previous) / fs) * 1000;
     if (rrMs >= 200 && rrMs <= 2000) { // Valid adult physiological bounds: 30 to 300 bpm
       rrIntervalsMs.push(rrMs);
       instantaneousHr.push(60000 / rrMs);
@@ -242,8 +247,12 @@ export function detectPpgPeaks(rawPpg: number[], fs: number): {
   const minProminence = dynamicRange * 0.40;
 
   for (let i = 1; i < filtered.length - 1; i++) {
-    if (filtered[i] > filtered[i - 1] && filtered[i] > filtered[i + 1]) {
-      if ((filtered[i] - ppgMin) > minProminence && (i - lastPeak) > refractory) {
+    const current = filtered[i];
+    const previous = filtered[i - 1];
+    const next = filtered[i + 1];
+    if (current === undefined || previous === undefined || next === undefined) continue;
+    if (current > previous && current > next) {
+      if ((current - ppgMin) > minProminence && (i - lastPeak) > refractory) {
         systolicIndices.push(i);
 
         // Find onset foot (minimum between previous peak and this peak)
@@ -251,8 +260,9 @@ export function detectPpgPeaks(rawPpg: number[], fs: number): {
         let footMin = Infinity;
         let footIdx = i;
         for (let j = footSearchStart; j < i; j++) {
-          if (filtered[j] < footMin) {
-            footMin = filtered[j];
+          const sample = filtered[j];
+          if (sample !== undefined && sample < footMin) {
+            footMin = sample;
             footIdx = j;
           }
         }
@@ -264,7 +274,10 @@ export function detectPpgPeaks(rawPpg: number[], fs: number): {
 
   const pulseIntervalsMs: number[] = [];
   for (let i = 1; i < systolicIndices.length; i++) {
-    const interval = ((systolicIndices[i] - systolicIndices[i - 1]) / fs) * 1000;
+    const current = systolicIndices[i];
+    const previous = systolicIndices[i - 1];
+    if (current === undefined || previous === undefined) continue;
+    const interval = ((current - previous) / fs) * 1000;
     if (interval >= 240 && interval <= 2000) {
       pulseIntervalsMs.push(interval);
     }
