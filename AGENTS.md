@@ -34,3 +34,5 @@ use the editor.
 - Keep the full roster visible on entry; patient details use a drawer below wide-desktop widths so observation columns remain readable.
 - Use the shared Button component for monitoring controls; its plain variant preserves specialized clinical layouts without introducing competing button styles.
 - Theme appearance uses semantic CSS tokens and a root dark class; restore the browser-local preference after mounting to keep SSR hydration consistent.
+- Staff identity uses Cloud Auth profiles with separate protected roles; every staff-management server function revalidates the session and administrator role before privileged account operations.
+- Monitoring lives under the authenticated layout and requires an assigned role; public sign-in and password recovery remain outside the gate so account links can complete.
