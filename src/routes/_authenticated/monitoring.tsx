@@ -1,4 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { useClinicalSession } from "@/components/monitoring/ClinicalSession";
+import { Link } from "@tanstack/react-router";
 import { useNavigate } from "@tanstack/react-router";
 import { accountOptions } from "@/lib/account";
 import { SignOut } from "@/components/auth/SignOut";
@@ -32,10 +34,14 @@ import { PatientRoster } from "@/components/monitoring/PatientRoster";
 import { PatientDetail } from "@/components/monitoring/PatientDetail";
 import { AppDialogs, type DialogType } from "@/components/monitoring/AppDialogs";
 import type { DepartmentId, FilterType } from "@/lib/clinical";
-import { cloneInitialPatients, DEPARTMENTS, filterAndSortPatients, formatSimulationTime, getRiskLevel } from "@/lib/clinical";
+import { DEPARTMENTS, filterAndSortPatients, formatSimulationTime, getRiskLevel } from "@/lib/clinical";
 import { exportDepartmentCsv, exportPatientCsv } from "@/lib/clinical-export";
 
 export const Route = createFileRoute("/_authenticated/monitoring")({
+  validateSearch: (search: Record<string, unknown>): { department?: DepartmentId } => {
+    const department = DEPARTMENTS.find(item => item.id === search['department']);
+    return department ? { department: department.id } : {};
+  },
   head: () => ({
     meta: [
       { title: "ICU Command Center | PMS" },
@@ -53,8 +59,9 @@ export const Route = createFileRoute("/_authenticated/monitoring")({
 function MonitoringPage() {
   const { data: account } = useSuspenseQuery(accountOptions);
   const navigate = useNavigate();
-  const [patients, setPatients] = useState(cloneInitialPatients);
-  const [selectedDepartment, setSelectedDepartment] = useState<DepartmentId>("ICU");
+  const { patients, setPatients } = useClinicalSession();
+  const search = Route.useSearch();
+  const [selectedDepartment, setSelectedDepartment] = useState<DepartmentId>(search.department ?? "ICU");
   const [selectedPatientId, setSelectedPatientId] = useState<string | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [filter, setFilter] = useState<FilterType>("ALL");
@@ -191,6 +198,8 @@ function MonitoringPage() {
           <SignOut />
         </div>
       </header>
+
+      <nav aria-label="Monitoring views" className="flex shrink-0 gap-6 border-b border-border bg-card px-5"><Link to="/overview" className="py-3 text-sm text-muted-foreground">Overview</Link><Link to="/monitoring" aria-current="page" className="border-b-2 border-primary py-3 text-sm font-medium text-primary">Patient monitoring</Link></nav>
 
       <div className="flex min-h-0 flex-1">
         <DepartmentSidebar patients={patients} selected={selectedDepartment} onSelect={selectDepartment} collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((value) => !value)} />

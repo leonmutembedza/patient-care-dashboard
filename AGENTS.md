@@ -36,3 +36,4 @@ use the editor.
 - Theme appearance uses semantic CSS tokens and a root dark class; restore the browser-local preference after mounting to keep SSR hydration consistent.
 - Staff identity uses Cloud Auth profiles with separate protected roles; every staff-management server function revalidates the session and administrator role before privileged account operations.
 - Monitoring lives under the authenticated layout and requires an assigned role; public sign-in and password recovery remain outside the gate so account links can complete.
+- Keep simulated patient state in the authenticated clinical session so overview totals and patient alert acknowledgements stay synchronized across views; disconnected departments never show fabricated statistics.
